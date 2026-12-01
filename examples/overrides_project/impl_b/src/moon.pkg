@@ -1,3 +1,1 @@
-options(
-  implement: "spec/iface",
-)
+virtual(implement: "spec/iface")

@@ -4,4 +4,3 @@ members = [
   "./impl_b",
   "./app",
 ]
-preferred_target = "js"

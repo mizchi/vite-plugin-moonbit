@@ -921,6 +921,19 @@ export default function moonbitPlugin(
     fs.writeFileSync(packageJsonPath, `${JSON.stringify(metadata, null, 2)}\n`);
   }
 
+  function generatorArgs(
+    generatorRoot: string,
+    tool: "bridge" | "pkg",
+    args: string[],
+  ): string[] {
+    const unifiedPackage = path.join(generatorRoot, "src/cmd/mtsc");
+    if (fs.existsSync(path.join(unifiedPackage, "moon.pkg"))) {
+      return ["run", "src/cmd/mtsc", "--", tool, ...args];
+    }
+    const legacyPackage = tool === "bridge" ? "src/cmd/ts2mbt" : "src/cmd/mbt2ts";
+    return ["run", legacyPackage, "--", ...args];
+  }
+
   async function runNpmPackageGeneration(reason: string): Promise<boolean> {
     const npmPackage = options.npmPackage;
     if (!npmPackage) return false;
@@ -939,15 +952,12 @@ export default function moonbitPlugin(
       );
     }
     const outDir = resolveConfigPath(npmPackage.outDir);
-    const args = [
-      "run",
-      "src/cmd/mbt2ts",
-      "--",
+    const args = generatorArgs(generatorRoot, "pkg", [
       "--input",
       mbtiPath,
       "--out",
       outDir,
-    ];
+    ]);
     if (npmPackage.facade === false) args.push("--no-facade");
     if (npmPackage.strict) args.push("--strict");
     if (npmPackage.importRewrites) {
@@ -1547,15 +1557,12 @@ export default function moonbitPlugin(
         );
       }
 
-      const args = [
-        "run",
-        "src/cmd/ts2mbt",
-        "--",
+      const args = generatorArgs(generatorRoot, "bridge", [
         tsBridge.runtimeValidation ? "package-validated" : "package",
         entry.entry,
         entry.moduleSpec,
         entry.outDir,
-      ];
+      ]);
       log(
         `Generating TS bridge package (${reason}): ${path.relative(root, entry.outDir)} <- ${path.relative(config?.root ?? root, entry.entry)}`
       );
@@ -1631,14 +1638,11 @@ export default function moonbitPlugin(
       `Normalizing MoonBit declarations (${reason}): ${declarationFiles.length} file(s)`
     );
     for (const filepath of declarationFiles) {
-      const args = [
-        "run",
-        "src/cmd/mbt2ts",
-        "--",
+      const args = generatorArgs(generatorRoot, "pkg", [
         "normalize",
         filepath,
         filepath,
-      ];
+      ]);
       const result = spawnSync(command, args, {
         cwd: generatorRoot,
         encoding: "utf-8",

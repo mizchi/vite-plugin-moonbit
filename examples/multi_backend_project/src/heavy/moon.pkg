@@ -1,5 +1,5 @@
 supported_targets = "wasm-gc"
 
 options(
-  link: { "wasm-gc": { "exports": ["fibonacci"] } },
+  link: { "wasm-gc": { "exports": [ "fibonacci" ] } },
 )
