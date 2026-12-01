@@ -1,5 +1,5 @@
 supported_targets = "js"
 
 options(
-  link: { "js": { "exports": ["greet"], "format": "esm" } },
+  link: { "js": { "exports": [ "greet" ], "format": "esm" } },
 )

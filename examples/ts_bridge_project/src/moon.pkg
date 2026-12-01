@@ -3,5 +3,5 @@ import {
 }
 
 options(
-  link: { "js": { "exports": ["describe_scaled_point"] } },
+  link: { "js": { "exports": [ "describe_scaled_point" ] } },
 )

@@ -1,7 +1,11 @@
 import {
-  "moonbitlang/parser/pkg_parser" @pkg,
+  "moonbitlang/moon_config" @config,
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
+pkgtype(kind: "foreign_library")
+
 options(
-  link: { "js": { "format": "esm", "exports": ["parse"] } },
+  link: { "js": { "format": "esm" } },
 )

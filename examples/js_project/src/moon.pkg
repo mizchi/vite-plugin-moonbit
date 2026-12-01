@@ -3,5 +3,5 @@ import {
 }
 
 options(
-  link: { "js": { "exports": ["parse_markdown"] } },
+  link: { "js": { "exports": [ "parse_markdown" ] } },
 )

@@ -1,0 +1,11 @@
+name = "internal/app"
+
+version = "0.0.1"
+
+import {
+  "mizchi/js@0.13.1",
+}
+
+source = "src"
+
+preferred_target = "js"

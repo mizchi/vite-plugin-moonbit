@@ -1,8 +1,8 @@
 import {
-  "spec/iface" @iface,
+  "spec/iface",
 }
 
 options(
-  overrides: ["impls/impl_a"],
-  link: { "js": { "format": "esm", "exports": ["greet_wrapped"] } },
+  overrides: [ "impls/impl_a" ],
+  link: { "js": { "format": "esm", "exports": [ "greet_wrapped" ] } },
 )

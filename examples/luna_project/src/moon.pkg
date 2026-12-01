@@ -1,12 +1,10 @@
 import {
   "mizchi/signals",
-  "mizchi/luna/js/resource" @resource,
+  "mizchi/luna/js/resource",
   "mizchi/luna/dom" @element,
-  "mizchi/js_browser/dom" @dom,
+  "mizchi/js_browser/dom",
 }
 
 supported_targets = "js"
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")

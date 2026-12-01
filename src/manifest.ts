@@ -45,7 +45,7 @@ export function readMemberInfo(memberDir: string): Member | null {
 /**
  * Parse a moon manifest file (moon.mod, moon.work, moon.pkg and their `.json`
  * variants). For `.json` variants, use JSON.parse; for the DSL variants, route
- * through the MoonBit-native parser (built from moonbitlang/parser#pkg_parser).
+ * through the MoonBit-native configuration parser.
  */
 export function readMoonManifest(
   manifestPath: string
@@ -53,7 +53,7 @@ export function readMoonManifest(
   try {
     const content = fs.readFileSync(manifestPath, "utf-8");
     if (manifestPath.endsWith(".json")) return JSON.parse(content);
-    const parsed = JSON.parse(parseMoonPkgDsl(content));
+    const parsed = JSON.parse(parseMoonPkgDsl(content, path.basename(manifestPath)));
     if (parsed && typeof parsed === "object" && "error" in parsed) {
       const errs = (parsed as { error: string[] }).error.join("; ");
       console.warn(`[moonbit] parse error in ${manifestPath}: ${errs}`);
